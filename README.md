@@ -1,9 +1,9 @@
 # AOSC OS (LoongArch64) Gaming Setup & Launchers
 # AOSC OS (LoongArch64) 游戏运行配置与启动脚本
 
-High-stability, low-power launch scripts and runtime configurations for running x86_64 Windows and Linux games on **AOSC OS 14.0.3 (`loongarch64`)** using **Box64**, **Wine / DXVK**, and **Gamescope** on a **Loongson-3A6000** + **AMD Radeon RX 580 2048SP** system.
+High-stability, low-power launch scripts and runtime configurations for running x86_64 Windows and Linux games on **AOSC OS 14.0.3 (`loongarch64`)** using **Box64**, **Wine / DXVK**, and **Gamescope** on a **Loongson-3A6000** + **AMD Radeon RX 580 2048SP** multi-monitor **XFCE (X11)** system.
 
-适用于 **AOSC OS 14.0.3 (`loongarch64`)** 平台的高稳定性、低功耗游戏启动脚本与运行环境配置，基于 **龙芯 Loongson-3A6000**、**Box64**、**Wine / DXVK** 与 **Gamescope**（显卡：**AMD Radeon RX 580 2048SP**）。
+适用于 **AOSC OS 14.0.3 (`loongarch64`)** 平台的高稳定性、低功耗游戏启动脚本与运行环境配置，基于 **龙芯 Loongson-3A6000**、**Box64**、**Wine / DXVK**、**Gamescope** 与 **XFCE 原生 X11** 多屏桌面（显卡：**AMD Radeon RX 580 2048SP**）。
 
 ---
 
@@ -31,6 +31,16 @@ High-stability, low-power launch scripts and runtime configurations for running 
   * 锁定 RX 580 独立显卡（`DRI_PRIME`、`MESA_VK_DEVICE_SELECT`），启用 ACO 着色器编译并关闭 `mesa_glthread` 防止多线程上下文竞争。
   * 后台独立启动，自动保存退出报告与崩溃日志快照（`steam.log` / `steam-crash-*.log`），附带推荐 `~/.box64rc` 配置。
 
+### 3. X11 vs. Wayland & XFCE Desktop Tuning (`modesetting` + `TearFree`)
+* **[X11 vs. Wayland for OpenGL & Box64 Gaming on LoongArch64 — Desktop Tuning Guide](./x11-vs-wayland-opengl-gaming.md)**
+  * Compares native X11 against Wayland/`XWayland` for OpenGL frame rates, input latency, and Box64/Wine stability.
+  * Explains why multi-monitor setups, XFCE virtual desktops (workspaces), and movable `1600x900` `gamescope` windows work seamlessly on native X11.
+  * Includes `/etc/X11/xorg.conf.d/20-amdgpu.conf` (`modesetting` + `Glamor` + `DRI3` + hardware `TearFree`) and `xfwm4` zero-compositing commands.
+* **[面向 LoongArch64 游戏的 X11 与 Wayland 对比及 XFCE 调优指南](./x11-vs-wayland-opengl-gaming.md)**
+  * 对比原生 X11 与 Wayland/`XWayland` 在 OpenGL 帧率、输入延迟以及 Box64/Wine 稳定性上的差异。
+  * 详解多显示器、XFCE 虚拟桌面（工作区）与可跨屏拖动的 `1600x900` `gamescope` 窗口在原生 X11 下的优势。
+  * 附带 `/etc/X11/xorg.conf.d/20-amdgpu.conf`（`modesetting` + `Glamor` + `DRI3` + 硬件 `TearFree`）与关闭 `xfwm4` 合成器命令。
+
 ---
 
 ## Hardware & Software Environment / 软硬件环境
@@ -42,6 +52,7 @@ High-stability, low-power launch scripts and runtime configurations for running 
 | **Memory & Swap (内存与交换空间)** | 32 GiB RAM (`31.28 GiB` usable) + 32 GiB Swap |
 | **OS / Architecture (操作系统与架构)** | AOSC OS `14.0.3` (`loongarch64`) / `bash 5.2.37` |
 | **GPU (显卡)** | AMD Radeon RX 580 2048SP (`1002:6fdf`, Mesa RADV + ACO) |
+| **Display & Desktop (显示服务与桌面)** | Native Xorg (X11) + `modesetting` (`Glamor`, `DRI3`, `TearFree=true`) + Multi-Monitor **XFCE** (compositing disabled) |
 | **Translation & Runtime (转译与运行环境)** | `box64` (`BOX64_MAXCPU=8`) + System `wine64` + `gamescope` (`--backend sdl`, X11 only) |
 | **Graphics API (图形接口)** | DXVK `3.2.1` (DirectX 11 `SM_3_0_HI`) + VKD3D-Proton (`12_0` for Electron launcher) |
 
