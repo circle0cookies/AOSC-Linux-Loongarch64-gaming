@@ -7,8 +7,9 @@ High-stability, low-power launch scripts and runtime configurations for running 
 
 ---
 
-## Guides & Documentation / 指南与文档
+## Guides & Launchers / 指南与启动脚本
 
+### 1. *EVE Online* (`Wine` + `DXVK 3.2.1` + `Gamescope`)
 * **[EVE Online on AOSC OS (LoongArch64) — Complete Guide & Script](./eve-loongarch64-guild.md)**
   * Clean `win64` Wine prefix setup with `winetricks` and custom **DXVK `3.2.1`** DLLs.
   * Movable `1600x900` X11 `gamescope` virtual window (`-r 60`) to prevent Alt+Tab and live shader-change crashes.
@@ -19,6 +20,16 @@ High-stability, low-power launch scripts and runtime configurations for running 
   * 使用可拖动的 `1600x900` X11 `gamescope` 虚拟屏幕（`-r 60`），彻底解决切屏（Alt+Tab）及游戏内调整画质崩溃问题。
   * 启用 `40 FPS` DXVK 省电限帧（`dxvk.maxFrameRate=40`）并开启“中（Medium）”画质选项。
   * 后台独立启动（不占用终端窗口），完整记录报错信息与退出状态码至 `eve.log`。
+
+### 2. Steam Client (`Box64` + Pure X11 + `RADV`)
+* **[Steam Launcher on AOSC OS (LoongArch64) — Guide & Script](./steam-launcher-loongarch64.md)**
+  * Forces pure X11 across GTK, Electron/CEF (`steamwebhelper`), SDL2, and Qt to prevent Wayland black-screen crashes under Box64.
+  * Locks discrete RX 580 GPU selection (`DRI_PRIME`, `MESA_VK_DEVICE_SELECT`), enables ACO shader compilation, and disables `mesa_glthread`.
+  * Detached background execution with automatic crash snapshot logging (`steam.log` / `steam-crash-*.log`) and recommended `~/.box64rc` profiles.
+* **[Steam 客户端 AOSC OS (LoongArch64) 启动脚本与配置指南](./steam-launcher-loongarch64.md)**
+  * 强制 GTK、Electron/CEF（`steamwebhelper`）、SDL2 与 Qt 使用纯 X11，避免 Box64 下 Wayland 黑屏或闪退。
+  * 锁定 RX 580 独立显卡（`DRI_PRIME`、`MESA_VK_DEVICE_SELECT`），启用 ACO 着色器编译并关闭 `mesa_glthread` 防止多线程上下文竞争。
+  * 后台独立启动，自动保存退出报告与崩溃日志快照（`steam.log` / `steam-crash-*.log`），附带推荐 `~/.box64rc` 配置。
 
 ---
 
